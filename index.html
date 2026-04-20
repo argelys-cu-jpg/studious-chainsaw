@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CookUnity Organic Growth — Week of Apr 12–18, 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'DM Sans', sans-serif; background: #f5f5f3; color: #24272A; padding: 32px; }
+  .dash { max-width: 960px; margin: 0 auto; background: #fff; border-radius: 16px; padding: 28px; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+
+  .header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1.5px solid #FFB81C; }
+  .header-left { display: flex; align-items: center; gap: 12px; }
+  .logo-dot { width: 32px; height: 32px; background: #FFB81C; border-radius: 6px; display: flex; align-items: center; justify-content: center; }
+  .logo-dot span { font-size: 18px; font-weight: 600; color: #24272A; }
+  .h-title { font-size: 15px; font-weight: 600; color: #24272A; letter-spacing: -0.3px; }
+  .h-subtitle { font-size: 12px; color: #888; margin-top: 2px; }
+  .week-badge { font-size: 11px; font-weight: 500; background: #FFB81C; color: #24272A; padding: 4px 10px; border-radius: 20px; }
+
+  /* KPIs */
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+  .kpi { background: #f5f5f3; border-radius: 10px; padding: 14px 16px; }
+  .kpi-label { font-size: 11px; color: #888; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+  .kpi-value { font-size: 24px; font-weight: 600; color: #24272A; line-height: 1; }
+  .kpi-delta { font-size: 12px; margin-top: 5px; font-weight: 500; }
+  .up { color: #218848; } .down { color: #AA0061; } .neutral { color: #888; }
+  .kpi-yoy { font-size: 11px; color: #888; margin-top: 3px; }
+
+  /* Layout */
+  .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+  .g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+  .card { background: #fff; border: 0.5px solid #e0e0e0; border-radius: 12px; padding: 16px; }
+  .card-title { font-size: 11px; font-weight: 600; color: #888; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 14px; }
+  .dark-card { background: #24272A; border-radius: 12px; padding: 16px; }
+  .dark-card .card-title { color: rgba(255,255,255,0.45); margin-bottom: 14px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+  .section-label { font-size: 12px; font-weight: 600; color: #888; text-transform: uppercase; letter-spacing: 0.8px; margin: 20px 0 10px; padding-bottom: 6px; border-bottom: 0.5px solid #e0e0e0; }
+
+  /* Bars */
+  .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 9px; }
+  .bar-row:last-child { margin-bottom: 0; }
+  .bar-label { font-size: 12px; color: #888; width: 130px; flex-shrink: 0; }
+  .bar-track { flex: 1; background: #f5f5f3; border-radius: 4px; height: 7px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 4px; }
+  .bar-val { font-size: 12px; font-weight: 500; color: #24272A; width: 44px; text-align: right; flex-shrink: 0; }
+  .bar-pct { font-size: 11px; color: #888; width: 32px; text-align: right; flex-shrink: 0; }
+
+  /* YoY standouts */
+  .hl-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 0.5px solid rgba(255,255,255,0.1); }
+  .hl-row:last-child { border-bottom: none; }
+  .hl-label { font-size: 13px; color: rgba(255,255,255,0.8); }
+  .hl-value { font-size: 14px; font-weight: 600; color: #FFB81C; }
+  .hl-sub { font-size: 11px; color: rgba(255,255,255,0.45); }
+
+  /* Punch stat */
+  .punch-row { display: flex; gap: 10px; margin-bottom: 14px; }
+  .punch { border-radius: 10px; padding: 14px 16px; flex: 1; }
+  .punch-label { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+  .punch-value { font-size: 28px; font-weight: 600; line-height: 1; }
+  .punch-sub { font-size: 11px; margin-top: 4px; }
+  .punch-maroon { background: #AA0061; }
+  .punch-maroon .punch-label { color: rgba(255,255,255,0.65); }
+  .punch-maroon .punch-value { color: #fff; }
+  .punch-maroon .punch-sub { color: rgba(255,255,255,0.6); }
+  .punch-green { background: #218848; }
+  .punch-green .punch-label { color: rgba(255,255,255,0.65); }
+  .punch-green .punch-value { color: #fff; }
+  .punch-green .punch-sub { color: rgba(255,255,255,0.6); }
+  .punch-yellow { background: #FFB81C; }
+  .punch-yellow .punch-label { color: rgba(36,39,42,0.6); }
+  .punch-yellow .punch-value { color: #24272A; }
+  .punch-yellow .punch-sub { color: rgba(36,39,42,0.55); }
+  .punch-neutral { background: #f5f5f3; }
+  .punch-neutral .punch-label { color: #888; }
+  .punch-neutral .punch-value { color: #24272A; }
+  .punch-neutral .punch-sub { color: #888; }
+
+  /* DLP table rows */
+  .dlp-row { padding: 10px 0; border-bottom: 0.5px solid #e0e0e0; }
+  .dlp-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .dlp-top { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+  .dlp-path { font-size: 11px; font-family: 'DM Mono', monospace; color: #24272A; flex: 1; }
+  .dlp-badge { font-size: 10px; font-weight: 600; padding: 2px 6px; border-radius: 8px; white-space: nowrap; }
+  .badge-green { background: #218848; color: #fff; }
+  .badge-blue { background: #475CC7; color: #fff; }
+  .badge-maroon { background: #AA0061; color: #fff; }
+  .badge-gray { background: #e0e0e0; color: #555; }
+  .dlp-meta { display: flex; gap: 12px; }
+  .dlp-stat { font-size: 12px; color: #888; }
+  .dlp-stat strong { color: #24272A; font-weight: 600; }
+  .rate-pill { font-size: 10px; font-weight: 600; background: #f5f5f3; color: #218848; border: 0.5px solid #c0e0c8; padding: 1px 6px; border-radius: 6px; }
+
+  /* Signup rate bar */
+  .rate-bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .rate-bar-row:last-child { margin-bottom: 0; }
+  .rate-path { font-size: 11px; font-family: 'DM Mono', monospace; color: #888; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rate-track { width: 80px; flex-shrink: 0; background: #f5f5f3; border-radius: 3px; height: 6px; overflow: hidden; }
+  .rate-fill { height: 100%; border-radius: 3px; }
+  .rate-val { font-size: 11px; font-weight: 600; color: #24272A; width: 36px; text-align: right; flex-shrink: 0; }
+
+  /* Blog sessions */
+  .blog-row { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 0.5px solid #e0e0e0; }
+  .blog-row:last-child { border-bottom: none; }
+  .blog-path { font-size: 11px; font-family: 'DM Mono', monospace; color: #24272A; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .blog-bar-track { width: 70px; flex-shrink: 0; background: #f5f5f3; border-radius: 3px; height: 6px; overflow: hidden; }
+  .blog-bar-fill { height: 100%; border-radius: 3px; background: #475CC7; }
+  .blog-count { font-size: 12px; font-weight: 600; color: #24272A; width: 40px; text-align: right; flex-shrink: 0; }
+  .blog-delta { font-size: 10px; font-weight: 500; width: 52px; text-align: right; flex-shrink: 0; }
+
+  /* Email capture */
+  .lead-row { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 0.5px solid #e0e0e0; }
+  .lead-row:last-child { border-bottom: none; }
+  .lead-rank { font-size: 11px; color: #aaa; width: 16px; flex-shrink: 0; }
+  .lead-path { font-size: 11px; font-family: 'DM Mono', monospace; color: #24272A; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lead-bar-track { width: 60px; flex-shrink: 0; background: #f5f5f3; border-radius: 3px; height: 6px; overflow: hidden; }
+  .lead-bar-fill { height: 100%; border-radius: 3px; background: #AA0061; }
+  .lead-count { font-size: 12px; font-weight: 600; color: #24272A; width: 24px; text-align: right; flex-shrink: 0; }
+
+  /* Channel split */
+  .split-row { display: flex; align-items: center; gap: 8px; padding: 9px 0; border-bottom: 0.5px solid #e0e0e0; }
+  .split-row:last-child { border-bottom: none; }
+  .split-path { font-size: 11px; font-family: 'DM Mono', monospace; color: #24272A; flex: 1; }
+  .split-segs { display: flex; gap: 6px; align-items: center; }
+  .split-seg { font-size: 11px; font-weight: 500; padding: 2px 7px; border-radius: 6px; }
+  .seg-org { background: #e8f4ed; color: #218848; }
+  .seg-sem { background: #e8eaf8; color: #475CC7; }
+  .seg-total { font-size: 11px; color: #888; margin-left: 4px; }
+
+  /* Weekend */
+  .weekend-stat { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 0.5px solid #e0e0e0; }
+  .weekend-stat:last-child { border-bottom: none; }
+  .ws-label { font-size: 12px; color: #888; }
+  .ws-val { font-size: 14px; font-weight: 600; color: #24272A; }
+  .ws-delta { font-size: 11px; font-weight: 500; }
+
+  /* Gainers */
+  .gainer-row { display: flex; align-items: center; justify-content: space-between; padding: 7px 0; border-bottom: 0.5px solid #e0e0e0; }
+  .gainer-row:last-child { border-bottom: none; }
+  .gainer-path { font-size: 11px; font-family: 'DM Mono', monospace; color: #888; }
+  .gainer-val { font-size: 12px; font-weight: 600; color: #218848; }
+
+  /* Pending */
+  .pending-row { display: flex; align-items: flex-start; justify-content: space-between; padding: 10px 0; border-bottom: 0.5px solid #e0e0e0; }
+  .pending-row:last-child { border-bottom: none; }
+  .pending-path { font-size: 11px; font-family: 'DM Mono', monospace; color: #24272A; }
+  .pending-note { font-size: 11px; color: #888; margin-top: 3px; }
+  .status-pill { font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: 20px; white-space: nowrap; background: #f5f5f3; color: #888; border: 0.5px solid #e0e0e0; }
+
+  /* Insight bar */
+  .insight { background: #FFF8E6; border-left: 3px solid #FFB81C; border-radius: 0 8px 8px 0; padding: 10px 14px; font-size: 12px; color: #6B5000; line-height: 1.6; margin-top: 4px; }
+  .insight-maroon { background: #fdf0f6; border-left-color: #AA0061; color: #6B0038; }
+
+  .footer { font-size: 11px; color: #aaa; text-align: center; padding-top: 8px; margin-top: 4px; }
+</style>
+</head>
+<body>
+<div class="dash">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-left">
+      <div class="logo-dot"><span>C</span></div>
+      <div>
+        <div class="h-title">Organic Growth — Weekly Update</div>
+        <div class="h-subtitle">Trials · Sessions · DLPs · Blog · Email capture</div>
+      </div>
+    </div>
+    <div class="week-badge">Apr 12–18, 2026</div>
+  </div>
+
+  <!-- TOP KPIs -->
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-label">Trials</div>
+      <div class="kpi-value">2,496</div>
+      <div class="kpi-delta down">▼ 2.19% WoW</div>
+      <div class="kpi-yoy up">↑ +16.47% YoY</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Sessions</div>
+      <div class="kpi-value">177K</div>
+      <div class="kpi-delta up">▲ +8.60% WoW</div>
+      <div class="kpi-yoy up">↑ +40.87% YoY</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">CVR</div>
+      <div class="kpi-value">2.13%</div>
+      <div class="kpi-delta down">▼ –0.19pp WoW</div>
+      <div class="kpi-yoy neutral">Traffic ↑, conversion dipped</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Signups started</div>
+      <div class="kpi-value">33K</div>
+      <div class="kpi-delta down">▼ –5.37% WoW</div>
+      <div class="kpi-yoy neutral">Tracks with CVR softness</div>
+    </div>
+  </div>
+
+  <!-- SUBCHANNEL + YOY -->
+  <div class="g2">
+    <div class="card">
+      <div class="card-title">Subchannel mix — trials</div>
+      <div class="bar-row">
+        <div class="bar-label">Direct / unattributed</div>
+        <div class="bar-track"><div class="bar-fill" style="width:42%;background:#FFB81C;"></div></div>
+        <div class="bar-val">1,053</div>
+        <div class="bar-pct">42%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Organic search</div>
+        <div class="bar-track"><div class="bar-fill" style="width:33%;background:#475CC7;"></div></div>
+        <div class="bar-val">829</div>
+        <div class="bar-pct">33%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Organic social</div>
+        <div class="bar-track"><div class="bar-fill" style="width:14%;background:#AA0061;"></div></div>
+        <div class="bar-val">343</div>
+        <div class="bar-pct">14%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">External referral</div>
+        <div class="bar-track"><div class="bar-fill" style="width:10%;background:#218848;"></div></div>
+        <div class="bar-val">246</div>
+        <div class="bar-pct">10%</div>
+      </div>
+    </div>
+    <div class="dark-card">
+      <div class="card-title">YoY standouts</div>
+      <div class="hl-row">
+        <div><div class="hl-label">Organic social</div><div class="hl-sub">343 vs 165 last year</div></div>
+        <div class="hl-value">+108% YoY</div>
+      </div>
+      <div class="hl-row">
+        <div><div class="hl-label">External referral</div><div class="hl-sub">246 vs 83 last year</div></div>
+        <div class="hl-value">+196% YoY</div>
+      </div>
+      <div class="hl-row">
+        <div><div class="hl-label">Organic search</div><div class="hl-sub">829 vs 699 last year</div></div>
+        <div class="hl-value">+19% YoY</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== DLP SECTION ===================== -->
+  <div class="section-label">DLPs — the signup engine</div>
+
+  <div class="punch-row">
+    <div class="punch punch-green">
+      <div class="punch-label">DLP organic sessions</div>
+      <div class="punch-value">2,052</div>
+      <div class="punch-sub">+10.2% WoW · +129.8% YoY</div>
+    </div>
+    <div class="punch punch-yellow">
+      <div class="punch-label">DLP signup rate</div>
+      <div class="punch-value">7.0%</div>
+      <div class="punch-sub">143 signups from 2K sessions</div>
+    </div>
+    <div class="punch punch-neutral">
+      <div class="punch-label">Blog signup rate</div>
+      <div class="punch-value">0.3%</div>
+      <div class="punch-sub">17.9K sessions, low conversion</div>
+    </div>
+    <div class="punch punch-neutral">
+      <div class="punch-label">DLP vs blog rate</div>
+      <div class="punch-value">23×</div>
+      <div class="punch-sub">DLPs convert far above blogs</div>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="card-title">Top DLPs by signups (organic)</div>
+      <div class="dlp-row">
+        <div class="dlp-top">
+          <div class="dlp-path">/diets/low-sodium</div>
+          <span class="dlp-badge badge-green">+45% WoW</span>
+        </div>
+        <div class="dlp-meta">
+          <div class="dlp-stat"><strong>203</strong> sessions</div>
+          <div class="dlp-stat"><strong>30</strong> signups</div>
+          <span class="rate-pill">14.8%</span>
+        </div>
+      </div>
+      <div class="dlp-row">
+        <div class="dlp-top">
+          <div class="dlp-path">/diets/mediterranean</div>
+          <span class="dlp-badge badge-blue">+1,061% YoY</span>
+        </div>
+        <div class="dlp-meta">
+          <div class="dlp-stat"><strong>267</strong> sessions</div>
+          <div class="dlp-stat"><strong>26</strong> signups</div>
+          <span class="rate-pill">9.7%</span>
+        </div>
+      </div>
+      <div class="dlp-row">
+        <div class="dlp-top">
+          <div class="dlp-path">/diets/keto</div>
+          <span class="dlp-badge badge-green">+18.1% WoW</span>
+        </div>
+        <div class="dlp-meta">
+          <div class="dlp-stat"><strong>176</strong> sessions</div>
+          <div class="dlp-stat"><strong>21</strong> signups</div>
+          <span class="rate-pill">11.9%</span>
+        </div>
+      </div>
+      <div class="dlp-row">
+        <div class="dlp-top">
+          <div class="dlp-path">/cuisines/asian</div>
+          <span class="dlp-badge badge-green">+55% WoW</span>
+        </div>
+        <div class="dlp-meta">
+          <div class="dlp-stat"><strong>34</strong> sessions</div>
+          <div class="dlp-stat"><strong>7</strong> signups</div>
+          <span class="rate-pill">20.6%</span>
+        </div>
+      </div>
+      <div class="dlp-row">
+        <div class="dlp-top">
+          <div class="dlp-path">/diets/high-calorie</div>
+          <span class="dlp-badge badge-gray">new</span>
+        </div>
+        <div class="dlp-meta">
+          <div class="dlp-stat"><strong>32</strong> sessions</div>
+          <div class="dlp-stat"><strong>7</strong> signups</div>
+          <span class="rate-pill">21.9%</span>
+        </div>
+      </div>
+      <div class="dlp-row">
+        <div class="dlp-top">
+          <div class="dlp-path">/diets/high-protein</div>
+          <span class="dlp-badge badge-gray">–25% WoW</span>
+        </div>
+        <div class="dlp-meta">
+          <div class="dlp-stat"><strong>43</strong> sessions</div>
+          <div class="dlp-stat"><strong>8</strong> signups</div>
+          <span class="rate-pill">18.6%</span>
+        </div>
+      </div>
+      <div class="dlp-row">
+        <div class="dlp-top">
+          <div class="dlp-path">/cuisines/indian</div>
+          <span class="dlp-badge badge-green">+67% WoW</span>
+        </div>
+        <div class="dlp-meta">
+          <div class="dlp-stat"><strong>65</strong> sessions</div>
+          <div class="dlp-stat"><strong>8</strong> signups</div>
+          <span class="rate-pill">12.3%</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div class="card">
+        <div class="card-title">Biggest WoW session gainers</div>
+        <div class="gainer-row">
+          <span class="gainer-path">/diets/low-sugar</span>
+          <span class="gainer-val">+304%</span>
+        </div>
+        <div class="gainer-row">
+          <span class="gainer-path">/diets/low-calorie</span>
+          <span class="gainer-val">+128%</span>
+        </div>
+        <div class="gainer-row">
+          <span class="gainer-path">/cuisines/american</span>
+          <span class="gainer-val">+103%</span>
+        </div>
+        <div class="gainer-row">
+          <span class="gainer-path">/diets/gluten-free</span>
+          <span class="gainer-val">+97%</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Optimized DLPs — organic vs SEM</div>
+        <div class="split-row">
+          <div class="split-path">/diets/keto</div>
+          <div class="split-segs">
+            <span class="split-seg seg-org">176 org</span>
+            <span class="split-seg seg-sem">373 SEM</span>
+            <span class="split-seg seg-total">= 549</span>
+          </div>
+        </div>
+        <div class="split-row">
+          <div class="split-path">/diets/high-protein</div>
+          <div class="split-segs">
+            <span class="split-seg seg-org">43 org</span>
+            <span class="split-seg seg-sem">687 SEM</span>
+            <span class="split-seg seg-total">= 731</span>
+          </div>
+        </div>
+        <div class="split-row">
+          <div class="split-path">/cuisines/american-comfort</div>
+          <div class="split-segs">
+            <span class="split-seg seg-org">10 org</span>
+            <span class="split-seg seg-sem">8 SEM</span>
+            <span class="split-seg seg-total">= 18</span>
+          </div>
+        </div>
+        <div class="insight" style="margin-top:10px;">High-protein is 94% SEM. /american-comfort needs indexing time before organic kicks in.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== BLOG SECTION ===================== -->
+  <div class="section-label">Blog — the traffic engine</div>
+
+  <div class="punch-row">
+    <div class="punch punch-blue" style="background:#475CC7;">
+      <div class="punch-label" style="color:rgba(255,255,255,0.65);">Total blog sessions</div>
+      <div class="punch-value" style="color:#fff;">17,895</div>
+      <div class="punch-sub" style="color:rgba(255,255,255,0.6);">+11.7% WoW · +92.9% YoY</div>
+    </div>
+    <div class="punch punch-neutral">
+      <div class="punch-label">Blog signup rate</div>
+      <div class="punch-value">0.3%</div>
+      <div class="punch-sub">Traffic magnet, not a converter</div>
+    </div>
+    <div class="punch punch-neutral">
+      <div class="punch-label">Checkouts from blog</div>
+      <div class="punch-value">0</div>
+      <div class="punch-sub">Zero checkouts this week</div>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="card-title">Top blog posts by sessions</div>
+      <div class="blog-row">
+        <div class="blog-path">/blog/carnivore-diet-recipes</div>
+        <div class="blog-bar-track"><div class="blog-bar-fill" style="width:100%;"></div></div>
+        <div class="blog-count">3,188</div>
+        <div class="blog-delta up">+3.6%</div>
+      </div>
+      <div class="blog-row">
+        <div class="blog-path">/blog/high-protein-low-calorie-snacks</div>
+        <div class="blog-bar-track"><div class="blog-bar-fill" style="width:63%;"></div></div>
+        <div class="blog-count">2,015</div>
+        <div class="blog-delta up">+34.9%</div>
+      </div>
+      <div class="blog-row">
+        <div class="blog-path">/blog/high-protein-low-carb-diet-recipes</div>
+        <div class="blog-bar-track"><div class="blog-bar-fill" style="width:50%;"></div></div>
+        <div class="blog-count">1,586</div>
+        <div class="blog-delta up">+46.4%</div>
+      </div>
+      <div class="blog-row">
+        <div class="blog-path">/blog/best-low-sugar-fruits</div>
+        <div class="blog-bar-track"><div class="blog-bar-fill" style="width:32%;"></div></div>
+        <div class="blog-count">1,024</div>
+        <div class="blog-delta up">+14.2%</div>
+      </div>
+      <div class="blog-row">
+        <div class="blog-path">/blog/what-foods-are-good-for-low-sodium-levels</div>
+        <div class="blog-bar-track"><div class="blog-bar-fill" style="width:31%;"></div></div>
+        <div class="blog-count">989</div>
+        <div class="blog-delta up">+25.2%</div>
+      </div>
+      <div class="blog-row">
+        <div class="blog-path">/blog/carnivore-diet-for-beginners</div>
+        <div class="blog-bar-track"><div class="blog-bar-fill" style="width:29%;"></div></div>
+        <div class="blog-count">921</div>
+        <div class="blog-delta neutral">—</div>
+      </div>
+      <div class="blog-row">
+        <div class="blog-path">/blog/high-protein-diet-guide</div>
+        <div class="blog-bar-track"><div class="blog-bar-fill" style="width:23%;"></div></div>
+        <div class="blog-count">731</div>
+        <div class="blog-delta up">+90.4%</div>
+      </div>
+      <div class="blog-row">
+        <div class="blog-path">/blog/american-dishes</div>
+        <div class="blog-bar-track"><div class="blog-bar-fill" style="width:16%;"></div></div>
+        <div class="blog-count">524</div>
+        <div class="blog-delta up">+51.4%</div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div class="card">
+        <div class="card-title">Top blogs by signup rate</div>
+        <div class="rate-bar-row">
+          <div class="rate-path">/blog/a-look-at-the-cook-unity-menu</div>
+          <div class="rate-track"><div class="rate-fill" style="width:100%;background:#218848;"></div></div>
+          <div class="rate-val up">11.1%</div>
+        </div>
+        <div class="rate-bar-row">
+          <div class="rate-path">/blog/high-protein-meal-plan</div>
+          <div class="rate-track"><div class="rate-fill" style="width:37%;background:#218848;"></div></div>
+          <div class="rate-val up">4.1%</div>
+        </div>
+        <div class="rate-bar-row">
+          <div class="rate-path">/blog/paleo-meal-plan</div>
+          <div class="rate-track"><div class="rate-fill" style="width:19%;background:#888;"></div></div>
+          <div class="rate-val neutral">2.1%</div>
+        </div>
+        <div class="rate-bar-row">
+          <div class="rate-path">/blog/carnivore-diet-meal-plan</div>
+          <div class="rate-track"><div class="rate-fill" style="width:16%;background:#888;"></div></div>
+          <div class="rate-val neutral">1.8%</div>
+        </div>
+        <div class="insight-maroon insight" style="margin-top:10px;">Menu-intent posts convert best. /a-look-at-the-cook-unity-menu at 11.1% rivals DLP rates.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">New posts — pending indexing</div>
+        <div class="pending-row">
+          <div>
+            <div class="pending-path">/blog/low-fat-diet-meal-plan</div>
+            <div class="pending-note">Not yet in organic session data</div>
+          </div>
+          <span class="status-pill">Pending</span>
+        </div>
+        <div class="pending-row">
+          <div>
+            <div class="pending-path">/blog/fibermaxxing-explained-...</div>
+            <div class="pending-note">Not yet in organic session data</div>
+          </div>
+          <span class="status-pill">Pending</span>
+        </div>
+        <div class="insight" style="margin-top:10px;">Expect organic traction in 1–2 weeks post-indexing.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== EMAIL CAPTURE ===================== -->
+  <div class="section-label">Blog — Email capture (landing_popup_submitted)</div>
+
+  <div class="punch-row">
+    <div class="punch punch-maroon">
+      <div class="punch-label">Total blog leads</div>
+      <div class="punch-value">86</div>
+      <div class="punch-sub">Active users · United States</div>
+    </div>
+    <div class="punch punch-neutral">
+      <div class="punch-label">Top post share</div>
+      <div class="punch-value">45%</div>
+      <div class="punch-sub">/blog/diabetic-meal-delivery-programs</div>
+    </div>
+    <div class="punch punch-neutral">
+      <div class="punch-label">Posts generating leads</div>
+      <div class="punch-value">10</div>
+      <div class="punch-sub">Unique URLs in top 10</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:14px;">
+    <div class="card-title">Top blog pages by email capture</div>
+    <div class="lead-row"><div class="lead-rank">1</div><div class="lead-path">/blog/diabetic-meal-delivery-programs</div><div class="lead-bar-track"><div class="lead-bar-fill" style="width:100%;"></div></div><div class="lead-count">39</div></div>
+    <div class="lead-row"><div class="lead-rank">2</div><div class="lead-path">/blog/carnivore-diet-meal-plan</div><div class="lead-bar-track"><div class="lead-bar-fill" style="width:18%;"></div></div><div class="lead-count">7</div></div>
+    <div class="lead-row"><div class="lead-rank">3</div><div class="lead-path">/blog/carnivore-diet-recipes</div><div class="lead-bar-track"><div class="lead-bar-fill" style="width:8%;"></div></div><div class="lead-count">3</div></div>
+    <div class="lead-row"><div class="lead-rank">4</div><div class="lead-path">/blog/a-look-at-the-cook-unity-menu</div><div class="lead-bar-track"><div class="lead-bar-fill" style="width:5%;"></div></div><div class="lead-count">2</div></div>
+    <div class="lead-row"><div class="lead-rank">5</div><div class="lead-path">/blog/american-dishes</div><div class="lead-bar-track"><div class="lead-bar-fill" style="width:5%;"></div></div><div class="lead-count">2</div></div>
+    <div class="lead-row"><div class="lead-rank">6</div><div class="lead-path">/blog/carnivore-diet-breakfast</div><div class="lead-bar-track"><div class="lead-bar-fill" style="width:5%;"></div></div><div class="lead-count">2</div></div>
+    <div class="lead-row"><div class="lead-rank">7</div><div class="lead-path">/blog/carnivore-diet-for-beginners</div><div class="lead-bar-track"><div class="lead-bar-fill" style="width:5%;"></div></div><div class="lead-count">2</div></div>
+    <div class="lead-row"><div class="lead-rank">8</div><div class="lead-path">/blog/low-carb-meal-plan</div><div class="lead-bar-track"><div class="lead-bar-fill" style="width:5%;"></div></div><div class="lead-count">2</div></div>
+    <div class="lead-row"><div class="lead-rank">9</div><div class="lead-path">/blog/what-foods-are-good-for-low-sodium-levels</div><div class="lead-bar-track"><div class="lead-bar-fill" style="width:5%;"></div></div><div class="lead-count">2</div></div>
+    <div class="lead-row"><div class="lead-rank">10</div><div class="lead-path">/blog/what-is-paella</div><div class="lead-bar-track"><div class="lead-bar-fill" style="width:5%;"></div></div><div class="lead-count">2</div></div>
+  </div>
+
+  <!-- ===================== WEEKEND ===================== -->
+  <div class="section-label">Weekend pulse (Apr 18–19)</div>
+  <div class="g2" style="margin-bottom:14px;">
+    <div class="card">
+      <div class="weekend-stat">
+        <span class="ws-label">Weekend total</span>
+        <div style="text-align:right;"><div class="ws-val">718 trials</div><div class="ws-delta up">+0.56% WoW · +21% YoY</div></div>
+      </div>
+      <div class="weekend-stat">
+        <span class="ws-label">Sunday Apr 19</span>
+        <div style="text-align:right;"><div class="ws-val">400 trials</div><div class="ws-delta up">+8.99% WoW · +46.5% YoY</div></div>
+      </div>
+      <div style="margin-top:10px;font-size:11px;color:#888;line-height:1.5;">Best Sunday in 2+ weeks. 400 vs 273 in Apr 2025.</div>
+    </div>
+    <div class="insight" style="align-self:center;margin-bottom:0;">
+      <strong>The big picture:</strong> DLPs are the conversion machine (7% signup rate, 143 signups from 2K sessions). Blogs are the traffic magnet (17.9K sessions, 0.3% rate). The carnivore cluster is the biggest organic traffic driver. High-protein and keto are 7–8× their 2025 traffic — but organic is being heavily supplemented by SEM.
+    </div>
+  </div>
+
+  <div class="footer">Organic channel report · Week of Apr 12–18, 2026 · CookUnity Growth</div>
+</div>
+</body>
+</html>
